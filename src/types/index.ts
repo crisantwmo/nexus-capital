@@ -11,3 +11,13 @@ export interface ChartDataPoint {
   month: string;
   total: number;
 }
+
+export type UserRole = 'admin' | 'user' | 'guest';
+
+export interface AuthUser {
+  documentId?: string;
+  firstName?: string;
+  lastName?: string;
+  fullName: string;
+  role: UserRole;
+}

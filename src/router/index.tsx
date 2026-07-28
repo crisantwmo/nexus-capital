@@ -1,21 +1,37 @@
-// src/router/index.tsx
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { Dashboard } from '../pages/Dashboard'; //
-import { Login } from '../pages/Login.tsx';
-import { MainLayout } from '../layouts/MainLayout';
+import { Dashboard } from '../pages/Dashboard';
+import { Login } from '../pages/Login';
+import { Register } from '../pages/Register';
+import { MainLayout } from '../layout/MainLayout';
+import { ProtectedRoute } from '../components/ProtectedRoute';
 
 export const AppRouter = () => {
   return (
     <BrowserRouter>
       <Routes>
+        {/* Rutas Públicas */}
         <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
         
-        {/* Rutas que usan el Layout principal */}
+        {/* Vista del Dashboard General: Entran los 3 roles */}
         <Route path="/" element={
-          <MainLayout>
-            <Dashboard />
-          </MainLayout>
+          <ProtectedRoute allowedRoles={['admin', 'user', 'guest']}>
+            <MainLayout>
+              <Dashboard />
+            </MainLayout>
+          </ProtectedRoute>
         } />
+
+        {/* Ejemplo de Ruta Exclusiva de Admin  */}
+        {/* 
+        <Route path="/admin/panel" element={
+          <ProtectedRoute allowedRoles={['admin']}>
+            <MainLayout>
+              <AdminPanel />
+            </MainLayout>
+          </ProtectedRoute>
+        } /> 
+        */}
       </Routes>
     </BrowserRouter>
   );
